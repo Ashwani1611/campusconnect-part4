@@ -96,3 +96,4 @@ This prevents circular wait because all processes follow the same resource order
 The main limitation is that every process and service must follow the same ordering rule.
 
 As CampusConnect grows, more services may be added by different teams. A new service that does not follow the global resource order could reintroduce the possibility of deadlock. Therefore, the ordering rule needs to be properly documented and enforced.
+
