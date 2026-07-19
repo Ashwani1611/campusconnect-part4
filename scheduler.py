@@ -1,27 +1,18 @@
 """
 CPU scheduling simulator for CampusConnect (Part 4, Task 1 & Task 2).
 
-Implements FCFS, non-preemptive SJF, and Round Robin, all computing
-per-process waiting time, per-process turnaround time, and averages.
+Implements FCFS, non-preemptive SJF, and Round Robin, all computing per-process waiting time, per-process turnaround time, and averages.
 
 Tie-breaking rules (applied consistently across all three algorithms):
-- If two or more processes share the same arrival time, they are
-  ordered by the order they appear in the input list (process
-  definition order) as the tiebreak.
-- For SJF, if two processes have equal burst time, break the tie using
-  arrival time first, then process definition order.
-- For Round Robin, when a process is preempted at the end of its
-  quantum, any processes that arrived during that quantum are enqueued
-  BEFORE re-enqueueing the just-preempted process at the back of the
-  ready queue.
+- If two or more processes share the same arrival time, they are ordered by the order they appear in the input list (process definition order) as the tiebreak.
+- For SJF, if two processes have equal burst time, break the tie using arrival time first, then process definition order.
+- For Round Robin, when a process is preempted at the end of its quantum, any processes that arrived during that quantum are enqueued BEFORE re-enqueueing the just-preempted process at the back of the ready queue.
 
-Usage:
-    python3 scheduler.py
+Usage:python3 scheduler.py
 """
 
 from dataclasses import dataclass
 from typing import List
-
 
 @dataclass
 class Process:
@@ -30,7 +21,6 @@ class Process:
     burst_time: int
     # Fields used only for aging/priority (Task 2), unused in Task 1.
     priority: int = 0
-
 
 @dataclass
 class ScheduleResult:
@@ -190,12 +180,9 @@ class PriorityProcess:
 def simulate_priority_with_aging(trace_end: int, aging_interval: int,
                                   aging_increment: int = 1) -> None:
     """
-    Demonstrates starvation without aging, then shows aging resolving it,
-    on a scenario with continuing arrivals (new higher-priority processes
-    keep arriving at fixed intervals for the whole trace window). A fixed,
-    finite process set with no new arrivals would only show finite delay,
-    not true indefinite starvation, so this scenario deliberately keeps
-    higher-priority processes arriving throughout the window.
+    Demonstrates starvation without aging, then shows aging resolving it, on a scenario with continuing arrivals (new higher-priority processes
+    keep arriving at fixed intervals for the whole trace window). A fixed,finite process set with no new arrivals would only show finite delay,
+    not true indefinite starvation, so this scenario deliberately keeps higher-priority processes arriving throughout the window.
     """
     p_low = PriorityProcess(pid="P_low", arrival_time=0, burst_time=6, priority=1)
 
